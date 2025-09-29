@@ -1,0 +1,217 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bannari Amman Public School - Top CBSE School in Sathyamangalam, Erode</title>
+  <meta name="keywords" content="CBSE school in Erode, best school in Tamil Nadu, CBSE School, senior secondary school, Education, Sathyamangalam, Curriculum, Academic Excellence, Erode District, personalized learning, high quality education, hidden skills, divine thoughts, ideal surrounding, CBSE Senior Secondary school, Bannari Amman Public school, CBSE affiliated school, Bannari Amman group, Bannari Amman Public School achievements">
+  <meta name="description" content="High-quality personalized learning at Bannari Amman Public CBSE school in Sathyamangalam, fostering hidden skills & divine thoughts">          
+
+  <!-- jQuery and Bootstrap JS for Modal Functionality -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+  <?php include('script.php'); ?>
+
+  <style>
+    @media (min-width: 576px) {
+      .modal-dialog {
+        max-width: 1100px !important;
+        margin: 1.75rem auto;
+      }
+    }
+
+    .modal-header {
+      padding: 0.3rem !important;
+    }
+
+    .modal {
+      background-image: url("images/b.png") !important;
+    }
+
+    .modal-body {
+      padding: 0rem !important;
+    }
+
+    .modal-body img {
+      padding: 0rem !important;
+      margin: 0px !important;
+    }
+
+    /* Chatbot CSS */
+    #chatbot-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 99999;
+      background-color: #292863;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    #chatbox-container {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 300px;
+      max-height: 400px;
+      background: white;
+      border: 2px solid #292863;
+      border-radius: 10px;
+      display: none;
+      flex-direction: column;
+      z-index: 99998;
+    }
+
+    #chat-header {
+      background-color: #292863;
+      color: white;
+      padding: 10px;
+      font-weight: bold;
+      text-align: center;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    #chatbox {
+      padding: 10px;
+      overflow-y: auto;
+      flex-grow: 1;
+      font-size: 14px;
+    }
+
+    .bot {
+      background: #f1f1f1;
+      padding: 5px 10px;
+      border-radius: 10px;
+      margin: 5px 0;
+      display: inline-block;
+    }
+
+    .user {
+      background: #292863;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 10px;
+      margin: 5px 0;
+      display: inline-block;
+      float: right;
+      clear: both;
+    }
+
+    #chatbox input, #chatbox button {
+      margin-top: 5px;
+    }
+  </style>
+
+  <script>
+    $(document).ready(function () {
+      $('#myModal').modal('show');
+
+      $('#myModal').on('hidden.bs.modal', function () {
+        $('#myModal2').modal('show');
+      });
+
+      $(".close").click(function () {
+        $(this).closest(".modal").modal("hide");
+      });
+
+      // Chatbot toggle
+      $('#chatbot-btn').click(function(){
+        $('#chatbox-container').toggle();
+      });
+    });
+  </script>
+</head>
+
+<body>
+
+<!-- Modal 1 -->
+<div id="myModal" class="modal fade" style="z-index: 99999;">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+      <div class="modal-body p-0">
+        <iframe width="100%" height="100%" src="images/intro/BAPS-Vijayadhasmi-Admission-video.mp4"
+                title="Vijayadhasmi Admission"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="close btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Content -->
+<div class="content">
+  <div class="clearfix"></div>
+  <?php include ('header.php'); ?>
+  <div class="clearfix"></div>
+  <?php include ('banner.php'); ?>
+  <img src="images/shadow.png" class="img-fluid mx-auto d-block" alt="Best CBSE Bannari Amman Public School Sathyamangalam">
+  <div class="clearfix"></div>
+  <div class="contentarea">
+    <main>
+      <!-- All your existing content here (About Us, THINK SKILL, news, gallery, etc.) -->
+      <!-- ... -->
+    </main>
+  </div>
+</div>
+
+<!-- Chatbot HTML -->
+<button id="chatbot-btn" aria-label="Open Chatbot">💬</button>
+
+<div id="chatbox-container">
+  <div id="chat-header">BAPS Admission Enquiry</div>
+  <div id="chatbox">
+    <div class="bot">Hello! I am BAPS Admission Assistant. How can I help you today?</div>
+    <input type="text" id="user-input" placeholder="Type your message..." class="form-control">
+    <button id="send-btn" class="btn btn-primary btn-sm mt-2">Send</button>
+  </div>
+</div>
+
+<?php include ('footer.php'); ?>
+
+<script>
+  // Chatbot JS
+  $(document).ready(function(){
+    function addMessage(message, sender){
+      let msgDiv = $('<div>').addClass(sender).text(message);
+      $('#chatbox').append(msgDiv);
+      $('#chatbox').scrollTop($('#chatbox')[0].scrollHeight);
+    }
+
+    $('#send-btn').click(function(){
+      let userMessage = $('#user-input').val().trim();
+      if(userMessage !== ''){
+        addMessage(userMessage, 'user');
+        $('#user-input').val('');
+
+        // Simple automated bot response
+        setTimeout(function(){
+          addMessage("Thank you for your interest! Please call us at +91-XXXXXXXXXX or email info@baps.com for admission enquiry.", 'bot');
+        }, 800);
+      }
+    });
+
+    // Enter key functionality
+    $('#user-input').keypress(function(e){
+      if(e.which == 13){ $('#send-btn').click(); }
+    });
+  });
+</script>
+
+</body>
+</html>
